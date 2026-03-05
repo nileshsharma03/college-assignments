@@ -1,0 +1,71 @@
+Create a new database: HospitalDB
+
+CREATE TABLE patient
+(
+    id INT IDENTITY PRIMARY KEY,
+    username VARCHAR(50),
+    password VARCHAR(50),
+    name VARCHAR(100),
+    age INT,
+    gender VARCHAR(10),
+    medical_history VARCHAR(200)
+);
+
+CREATE TABLE doctor
+(
+    id INT IDENTITY PRIMARY KEY,
+    username VARCHAR(50),
+    password VARCHAR(50),
+    name VARCHAR(100),
+    specialization VARCHAR(100)
+);
+
+CREATE TABLE staff
+(
+    id INT IDENTITY PRIMARY KEY,
+    username VARCHAR(50),
+    password VARCHAR(50),
+    name VARCHAR(100)
+);
+
+CREATE TABLE schedule
+(
+    id INT IDENTITY PRIMARY KEY,
+    doctor_id INT,
+    available_date DATE,
+    from_time VARCHAR(20),
+    to_time VARCHAR(20)
+);
+
+CREATE TABLE appointment
+(
+    id INT IDENTITY PRIMARY KEY,
+    patient_id INT,
+    doctor_id INT,
+    appointment_date DATE,
+    status VARCHAR(50)
+);
+
+
+
+
+
+
+
+
+Step 6: Update Connection String
+
+In all controllers, you have this line:
+
+SqlConnection con = new SqlConnection(
+    "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=C:\\Users\\Admin\\Documents\\student.mdf;Integrated Security=True;TrustServerCertificate=True"
+);
+
+
+You need to update it to your database name:
+
+SqlConnection con = new SqlConnection(
+    "Server=(localdb)\\MSSQLLocalDB;Database=HospitalDB;Integrated Security=True;TrustServerCertificate=True"
+);
+
+
